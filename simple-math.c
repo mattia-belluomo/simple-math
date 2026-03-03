@@ -18,3 +18,27 @@ float avg(int a, int b)
 {
     return sum(a,b)/2;
 }
+
+//somma complessa: input: 2 complessi -> output: complesso
+complex sum_cmplx(complex a, complex b)
+{
+    float sum_re = a.re + b.re;
+    float sum_imm= a.imm + b.imm;
+
+    complex res;
+    res.re = sum_re;
+    res.imm = sum_imm;
+
+    return res;
+}
+
+//media complessa: input: 2 complessi -> output: complesso
+complex avg_cmplx(complex a, complex b)
+{
+    complex res = sum_cmplx(a,b);
+
+    res.re = res.re/2;
+    res.imm = res.imm/2;
+    
+    return res;
+}
